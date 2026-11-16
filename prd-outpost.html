@@ -111,10 +111,27 @@ table.meta td:nth-child(odd){font:400 10px var(--mono);letter-spacing:.16em;text
 ol.rules li span{display:block}
 @media(max-width:700px){table.t,table.meta{display:block;overflow-x:auto}}
 </style>
+<style>/* PRD dropdown */
+details.dd{position:relative;display:inline-block}
+details.dd>summary{list-style:none;cursor:pointer;user-select:none}
+details.dd>summary::-webkit-details-marker{display:none}
+details.dd>summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details.dd[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:300px;padding:6px;border-radius:14px;background:#0B0D14;border:1px solid rgba(214,224,246,.16);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);z-index:50;text-align:left}
+details.dd.right .dd-menu{left:auto;right:0;transform:none}
+details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
+.dd-menu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none!important;color:#EEF2FA!important;font:500 14.5px/1.3 system-ui,-apple-system,sans-serif!important;letter-spacing:0!important;background:none!important}
+.dd-menu a small{display:block;margin-top:3px;font:400 10px/1.2 ui-monospace,Menlo,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:#8A92A6}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:rgba(255,255,255,.06)!important}
+.dd-menu hr{border:0;border-top:1px solid rgba(214,224,246,.12);margin:6px 4px}
+.dd-menu a{display:block!important}
+@media(max-width:700px){.dd-menu,details.dd.right .dd-menu,details.dd.up .dd-menu{position:fixed;left:12px;right:12px;top:auto;bottom:12px;transform:none;min-width:0;padding:8px;box-shadow:0 -10px 60px rgba(0,0,0,.7)}.dd-menu a{padding:13px 14px;font-size:16px!important}}
+</style>
+<script>addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.dd[open]').forEach(function(d){d.removeAttribute('open')})});</script>
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="./"><img src="brand/outpost-wordmark.svg" alt="Outpost"><span>Documents</span></a><nav><a class="btn ghost" href="case-study.html">Case study</a><a class="btn ghost" href="documents.html">Documents</a><a class="btn" href="./">Open the demo</a></nav></header>
+<header><a class="brand" href="./"><img src="brand/outpost-wordmark.svg" alt="Outpost"><span>Documents</span></a><nav><a class="btn ghost" href="case-study.html">Case study</a><details class="dd right"><summary class="btn ghost">PRDs</summary><div class="dd-menu"><a href="prd-outpost.html">Outpost v1<small>Product PRD</small></a><a href="prd-gate-alerts.html">Gate alerts<small>Feature PRD</small></a><a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Governed agents<small>Ecosystem PRD &middot; Umbra and Outpost</small></a><hr><a href="documents.html">All documents<small>How they fit together</small></a></div></details><a class="btn" href="./">Open the demo</a></nav></header>
 <div class="col">
 <small class="k">Product requirements document · Product · Example</small><h1>Outpost v1: <em>a control room for AI agents.</em></h1><p class="lede">The product-level PRD: the person it is for, the four problems it solves, nine capabilities in scope, the promises the decision engine must keep, and how a pilot is judged.</p><table class="meta"><tbody><tr><td>Product</td><td>Outpost</td><td>Type</td><td>Product PRD</td></tr><tr><td>Author</td><td>Murtuza, product manager</td><td>Version</td><td>1.0, 16 November 2026</td></tr><tr><td>Status</td><td>v1 built in demo</td><td>Feature PRDs</td><td><a href="prd-gate-alerts.html">Gate alerts</a> · <a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Governed agents</a></td></tr></tbody></table><p class=docnote>An example PRD written for the case study. Outpost has no users yet, the crew is simulated, Kestrel Mutual is made up, and reviewers are roles, not people.</p>
 <h2 data-n="01  SUMMARY" id="summary">Let agents work alone, within limits they earn, and never lose track of who needs a person.</h2>
