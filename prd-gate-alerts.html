@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="An example feature PRD for Outpost: Gate alerts, by Murtuza.">
+<meta name="theme-color" content="#05060A">
+<link rel="icon" href="brand/favicon.svg">
+<title>Outpost PRD: Gate alerts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400..700&display=swap">
+<style>
+/* Layout: one reading column on a graphite ground, with wide screenshots breaking out of it. */
+:root{color-scheme:dark;--void:#05060A;--line:rgba(214,224,246,.14);--ink:#EEF2FA;--ink-2:#A9B1C4;--ink-3:#777F94;--accent:#6F86FF;--amber:#FFB547;--red:#FF4D5E;
+  --serif:"Instrument Serif",Georgia,serif;--ui:"Geist","Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);background-image:radial-gradient(90% 46% at 50% 0%,#141B33 0%,transparent 72%);background-repeat:no-repeat;color:var(--ink);font-family:var(--ui);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:30px 80px}
+.col{max-width:680px;margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:72px}
+.brand{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none}
+.brand img{height:26px;width:auto;display:block}
+.brand span{font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:999px;padding:10px 18px;font-weight:500;font-size:14px;text-decoration:none;background:var(--ink);color:#07080D}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+small.k{display:block;font:400 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+h1{font-family:var(--serif);font-size:clamp(42px,6.6vw,72px);line-height:1;letter-spacing:-.015em;font-weight:400;margin:0 0 24px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ink-2)}
+h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,40px);line-height:1.08;letter-spacing:-.01em;font-weight:400;margin:76px 0 16px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px;font-weight:500}
+p{margin:0 0 16px;color:var(--ink-2)}
+p.lede{font-size:21px;line-height:1.45;color:var(--ink)}
+a{color:#AEBBFF}
+strong{color:var(--ink);font-weight:500}
+figure{margin:44px 0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font-size:13.5px;color:var(--ink-3);margin-top:12px;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:44px 0}
+.pair figure{margin:0}
+.cards{display:grid;gap:0;margin:24px 0;border-top:1px solid var(--line)}
+.card{border-bottom:1px solid var(--line);padding:18px 0}
+.card p{margin:0;font-size:16px}
+ol.rules{list-style:none;margin:22px 0;padding:0;display:grid;counter-reset:r;border-top:1px solid var(--line)}
+ol.rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0;color:var(--ink-2);font-size:16px}
+ol.rules li::before{content:"0" counter(r);font:400 11px var(--mono);letter-spacing:.1em;color:var(--amber)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.num{padding:20px 20px 20px 0}
+.num b{display:block;font-family:var(--serif);font-size:52px;line-height:1;font-weight:400;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.num span{display:block;font-size:14px;color:var(--ink-2);margin-top:8px}
+.note{font-size:14px;color:var(--ink-3)}
+ul{margin:0 0 16px;padding-left:20px;color:var(--ink-2)}
+li{margin-bottom:6px}
+footer{margin-top:84px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:36px 0 0}
+.facts div{padding:18px 16px 18px 0}.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-size:34px;font-weight:400;line-height:1;letter-spacing:-.01em}
+.facts span{display:block;font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:8px}
+.gaps{display:grid;gap:0;margin:26px 0;border-top:1px solid var(--line);counter-reset:g}
+.gap{counter-increment:g;display:grid;grid-template-columns:34px 1fr;gap:10px;border-bottom:1px solid var(--line);padding:18px 0}
+.gap::before{content:"0" counter(g);font:400 11px var(--mono);letter-spacing:.1em;color:var(--ink-3);padding-top:5px}
+.gap h3{margin:0 0 4px}.gap p{margin:0;font-size:16px}
+table.t{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+table.t th{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.t td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+table.t td:first-child{color:var(--ink)}
+table.t .n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t td.n{color:var(--ink)}
+table.t tr.hl td{background:rgba(111,134,255,.07)}
+table.t small{display:block;font-size:12.5px;color:var(--ink-3)}
+.scroll{overflow-x:auto}
+pre.code{margin:22px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#0A0C13;font:400 13px/1.65 var(--mono);color:#C9D2E6;overflow-x:auto;white-space:pre;tab-size:2}
+pre.code .c{color:var(--ink-3)}pre.code .k{color:#AEBBFF}pre.code .s{color:#E8D9A8}
+code{font:400 .88em var(--mono);color:var(--ink)}
+.callout{margin:26px 0;padding:20px 22px;border:1px solid rgba(111,134,255,.4);border-radius:14px;background:rgba(111,134,255,.06)}
+.callout small{font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#AEBBFF;display:block;margin-bottom:8px}
+.callout p{margin:0;font-family:var(--serif);font-size:25px;line-height:1.2;color:var(--ink);letter-spacing:-.005em}
+.dia{margin:34px 0;border:1px solid var(--line);border-radius:14px;background:#0A0C13;padding:10px;overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:760px;height:auto}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vs>div{padding:22px 22px 20px}.vs>div+div{border-left:1px solid var(--line)}
+.vs h3{font-family:var(--serif);font-size:28px;font-weight:400;margin:0 0 2px}
+.vs .w{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+.vs dl{margin:0;display:grid;gap:11px}.vs dt{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}.vs dd{margin:2px 0 0;font-size:15px;color:var(--ink-2);line-height:1.45}
+.vs .u h3{color:#F5E6C8}.vs .o h3{color:#AEBBFF}
+.join{margin:-8px 0 26px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;font-size:16px;color:var(--ink-2)}
+.join b{color:var(--ink);font-weight:500}
+ol.src{margin:18px 0;padding-left:20px;font-size:14px;color:var(--ink-3)}ol.src li{margin-bottom:8px}ol.src a{color:var(--ink-2)}
+sup a{color:#AEBBFF;text-decoration:none;font:400 11px var(--mono);padding:0 1px}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.vs{grid-template-columns:1fr}.vs>div+div{border-left:0;border-top:1px solid var(--line)}.callout p{font-size:21px}table.t{font-size:14px}}
+.glance td:last-child{white-space:nowrap;text-align:right}.glance td:last-child a{color:var(--accent,#6F86FF);text-decoration:none;font-size:14px}.glance td:last-child a::after{content:" \2192"}
+</style>
+<style>/* no single word left alone on the last line */
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dd,td,figcaption,blockquote,.lede{text-wrap:pretty}
+</style>
+<style>/* PRD pages */
+h2[data-n]::before{content:attr(data-n);display:block;font:400 10.5px var(--mono);letter-spacing:.2em;color:var(--ink-3);margin-bottom:12px}
+table.meta{width:100%;border-collapse:collapse;margin:28px 0 0;font-size:14.5px;border-top:1px solid var(--line)}
+table.meta td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+table.meta td:nth-child(odd){font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);width:18%;padding-top:13px}
+.docnote{font-size:14px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:14px;margin-top:20px}
+.doclist{margin:26px 0;border-top:1px solid var(--line)}
+.doclist a.d{display:block;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.doclist .t{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.doclist h3{font-family:var(--serif);font-size:28px;font-weight:400;margin:6px 0 4px;color:var(--ink)}
+.doclist p{margin:0;font-size:15.5px}
+.doclist a.d:hover h3{color:#AEBBFF}
+ol.rules li span{display:block}
+@media(max-width:700px){table.t,table.meta{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><img src="brand/outpost-wordmark.svg" alt="Outpost"><span>Documents</span></a><nav><a class="btn ghost" href="case-study.html">Case study</a><a class="btn ghost" href="documents.html">Documents</a><a class="btn" href="./">Open the demo</a></nav></header>
+<div class="col">
+<small class="k">Product requirements document · Feature · Example</small><h1>Gate alerts: <em>reach the person before the crew stalls.</em></h1><p class="lede">When a bot waits at the Gate past its limit, the right person is told, can answer safely from where they are, and is backed up if they cannot. Nothing is approved by default.</p><table class="meta"><tbody><tr><td>Product</td><td>Outpost</td><td>Type</td><td>Feature PRD</td></tr><tr><td>Author</td><td>Murtuza, product manager</td><td>Version</td><td>1.0, 16 November 2026</td></tr><tr><td>Status</td><td>Draft for review</td><td>Parent</td><td><a href="prd-outpost.html">Outpost v1 PRD</a> · RICE 7.2</td></tr></tbody></table><p class=docnote>An example PRD written for the case study. Outpost has no users yet, the crew is simulated, Kestrel Mutual is made up, and reviewers are roles, not people.</p>
+<h2 data-n="01  SUMMARY" id="summary">The lever is how fast a person answers, so the product must reach them.</h2>
+<p>Outpost's own lab found the biggest driver of output is not how loose the limits are but how fast a person answers at the Gate. Answering in 15 seconds instead of a minute raised output 23% with no change to the rules. Doubling the money limits raised it 1% and tripled the money moving without a person.</p>
+<p>Today a waiting bot is visible only to someone looking at the base. This feature reaches the right person when a bot waits too long, lets them answer safely from wherever they are, and escalates if they cannot. Nothing is ever approved by default.</p>
+
+<h2 data-n="02  PROBLEM AND EVIDENCE" id="problem">A waiting bot produces nothing, and looks busy.</h2>
+<table class="t"><thead><tr><th>A person answers</th><th class="n">Shipped per shift</th><th class="n">Crew minutes lost waiting</th></tr></thead><tbody>
+  <tr><td>At once</td><td class="n">83.2</td><td class="n">0.0</td></tr>
+  <tr class="hl"><td>Within 15 seconds</td><td class="n">75.0</td><td class="n">3.9</td></tr>
+  <tr class="hl"><td>Within a minute</td><td class="n">60.8</td><td class="n">11.4</td></tr>
+  <tr><td>Within three minutes</td><td class="n">47.8</td><td class="n">18.4</td></tr>
+  <tr><td>Nobody answers</td><td class="n">28.2</td><td class="n">27.0</td></tr>
+</tbody></table>
+<p class="note">20 simulated ten-minute shifts per row, from Outpost's Autonomy lab. A seeded simulation: it shows how the rules behave, not how a real team performs.</p>
+<p>The case study opens on the failure this prevents: a refund bot waiting forty minutes for an approval nobody knew it needed. It is also the third item on Outpost's backlog (RICE 7.2).</p>
+
+<h2 data-n="03  GOALS AND NON-GOALS" id="goals">Faster answers, without approval on autopilot.</h2>
+<div class="cards">
+  <div class="card"><h3>Goals</h3><p>Median time to answer at the Gate under 30 seconds. No hold waits past its limit without someone being told. Every answer from a phone carries the same information and the same record as one from the base.</p></div>
+  <div class="card"><h3>Non-goals</h3><p>Approving on timeout: a hold that nobody answers keeps waiting. A general paging product. Any model deciding what is urgent: urgency comes from fixed rules on amount, rule and wait time.</p></div>
+</div>
+
+<h2 data-n="04  HOW IT WORKS" id="flow">Tell the right person, then the next one.</h2>
+<ol class="rules">
+  <li><span><strong>A hold starts a clock.</strong> Each rule has a wait limit: 15 seconds for money, 60 for a customer message, 30 for anything irreversible or sent outside.</span></li>
+  <li><span><strong>The on-shift approver is alerted</strong> on their phone or chat, with the bot, the action, the amount, the rule that fired and the bot's trust level.</span></li>
+  <li><span><strong>They answer in place:</strong> yes, send back, or open in Outpost. Actions over $1,000, and anything irreversible, open Outpost instead of approving from the alert.</span></li>
+  <li><span><strong>No answer, escalate.</strong> After twice the wait limit, the backup approver is alerted, then the operations lead.</span></li>
+  <li><span><strong>Several holds, one alert.</strong> Holds from the same crew within ten seconds are grouped, so a busy minute does not become ten notifications.</span></li>
+  <li><span><strong>Everything is logged.</strong> Who was alerted, when, who answered, from where, and how long the bot waited.</span></li>
+</ol>
+
+<h2 data-n="05  REQUIREMENTS" id="requirements">What ships, in priority order.</h2>
+<table class="t"><thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Done when</th></tr></thead><tbody>
+  <tr><td>G1</td><td>Wait limit per Gate rule, editable in the authority table</td><td>P0</td><td>Each hold has a deadline the approver can see</td></tr>
+  <tr><td>G2</td><td>Alert the on-shift approver with bot, action, amount, rule and trust level</td><td>P0</td><td>An approver can decide without opening the base</td></tr>
+  <tr><td>G3</td><td>Answer from the alert for holds under $1,000 that can be undone</td><td>P0</td><td>Yes and send back work from the alert; the rest link to Outpost</td></tr>
+  <tr><td>G4</td><td>Escalate to a backup, then the lead</td><td>P0</td><td>No hold passes twice its limit without a second person told</td></tr>
+  <tr><td>G5</td><td>Log every alert, answer and wait time</td><td>P0</td><td>The logbook self-check covers answers from a phone</td></tr>
+  <tr><td>G6</td><td>Group holds from the same crew within ten seconds</td><td>P1</td><td>Alerts per approver per hour stay under the agreed cap</td></tr>
+  <tr><td>G7</td><td>An on-shift rota, with quiet hours and a named backup</td><td>P1</td><td>Every hour of the crew's working day has an approver</td></tr>
+  <tr><td>G8</td><td>A lab experiment that replays shifts with the team's real answer times</td><td>P2</td><td>The lab can price a new wait limit before it is set</td></tr>
+</tbody></table>
+
+<h2 data-n="06  SUCCESS METRICS" id="metrics">Measured against the lab's prediction.</h2>
+<table class="t"><thead><tr><th>Metric</th><th>Role</th><th>Target</th></tr></thead><tbody>
+  <tr><td>Median time to answer at the Gate</td><td>Primary</td><td>Under 30 seconds</td></tr>
+  <tr><td>Tasks shipped per supervisor hour</td><td>Outcome it serves</td><td>Up, in line with the lab's prediction for the new answer time</td></tr>
+  <tr><td>Holds past twice their wait limit</td><td>Guardrail</td><td>Under 2%</td></tr>
+  <tr><td>Alerts per approver per hour</td><td>Fatigue guardrail</td><td>Under an agreed cap, set in the pilot</td></tr>
+  <tr><td>Answers reversed within a day</td><td>Quality guardrail</td><td>No higher than answers given in the base</td></tr>
+</tbody></table>
+<p class="note">If answers get faster but reversals rise, people are approving on autopilot from their phones, and the alert needs more friction, not less.</p>
+
+<h2 data-n="07  RISKS AND OPEN QUESTIONS" id="risks">Speed must not cost judgment.</h2>
+<table class="t"><thead><tr><th>Risk</th><th>Response</th></tr></thead><tbody>
+  <tr><td>Rubber-stamping from a phone</td><td>High-impact holds open Outpost. Reversal rate is a guardrail.</td></tr>
+  <tr><td>Alert fatigue</td><td>Grouping, a cap per approver, and wait limits tuned in the lab.</td></tr>
+  <tr><td>Approvals on a lost phone</td><td>Sign-in with the company's identity provider and a short session for answering.</td></tr>
+</tbody></table>
+<p><strong>Open questions.</strong> Which channel do pilot teams live in: phone push, Slack or Teams? Would a phone-approval service such as Auth0's asynchronous authorization deliver G3 better than building it? Do regulated teams allow approvals from a phone at all?</p>
+
+<h2 data-n="RELATED DOCUMENTS">Where this fits.</h2><ul><li><a href="prd-outpost.html">Outpost v1 product PRD</a>: the scope this feature sits in</li><li><a href="case-study.html">Outpost case study</a>: the Autonomy lab results this PRD builds on</li><li><a href="documents.html">All Outpost documents</a></li></ul>
+</div>
+<footer><span>Example documents for Outpost, a concept product I designed and built. <a href="documents.html">All documents</a></span><span>Fictional company, simulated bots. No users yet.</span></footer>
+</div>
+<script>/* keep the last two words of a paragraph, cell or heading together, so no single word sits alone on the last line */
+(function(){var run=function(){document.querySelectorAll('p,li,dd,td,figcaption,blockquote,h2,h3').forEach(function(e){if(e.closest('svg,pre,code,[contenteditable]'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,last=null;while(n=w.nextNode()){if(/\S/.test(n.textContent))last=n}
+if(!last||(e.textContent||'').trim().split(/\s+/).length<4)return;var t=last.textContent,m=t.match(/^([\s\S]*?)(\S+) (\S+\s*)$/);if(m&&(m[2]+m[3]).trim().length<=24)last.textContent=m[1]+m[2]+' '+m[3];});};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();addEventListener('load',function(){run();setTimeout(run,1500);});})();</script>
+</body>
+</html>

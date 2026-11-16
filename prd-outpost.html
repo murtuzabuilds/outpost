@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="The product requirements document for Outpost v1, by Murtuza.">
+<meta name="theme-color" content="#05060A">
+<link rel="icon" href="brand/favicon.svg">
+<title>Outpost PRD: v1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400..700&display=swap">
+<style>
+/* Layout: one reading column on a graphite ground, with wide screenshots breaking out of it. */
+:root{color-scheme:dark;--void:#05060A;--line:rgba(214,224,246,.14);--ink:#EEF2FA;--ink-2:#A9B1C4;--ink-3:#777F94;--accent:#6F86FF;--amber:#FFB547;--red:#FF4D5E;
+  --serif:"Instrument Serif",Georgia,serif;--ui:"Geist","Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);background-image:radial-gradient(90% 46% at 50% 0%,#141B33 0%,transparent 72%);background-repeat:no-repeat;color:var(--ink);font-family:var(--ui);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:30px 80px}
+.col{max-width:680px;margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:72px}
+.brand{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none}
+.brand img{height:26px;width:auto;display:block}
+.brand span{font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:999px;padding:10px 18px;font-weight:500;font-size:14px;text-decoration:none;background:var(--ink);color:#07080D}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+small.k{display:block;font:400 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+h1{font-family:var(--serif);font-size:clamp(42px,6.6vw,72px);line-height:1;letter-spacing:-.015em;font-weight:400;margin:0 0 24px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ink-2)}
+h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,40px);line-height:1.08;letter-spacing:-.01em;font-weight:400;margin:76px 0 16px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px;font-weight:500}
+p{margin:0 0 16px;color:var(--ink-2)}
+p.lede{font-size:21px;line-height:1.45;color:var(--ink)}
+a{color:#AEBBFF}
+strong{color:var(--ink);font-weight:500}
+figure{margin:44px 0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font-size:13.5px;color:var(--ink-3);margin-top:12px;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:44px 0}
+.pair figure{margin:0}
+.cards{display:grid;gap:0;margin:24px 0;border-top:1px solid var(--line)}
+.card{border-bottom:1px solid var(--line);padding:18px 0}
+.card p{margin:0;font-size:16px}
+ol.rules{list-style:none;margin:22px 0;padding:0;display:grid;counter-reset:r;border-top:1px solid var(--line)}
+ol.rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0;color:var(--ink-2);font-size:16px}
+ol.rules li::before{content:"0" counter(r);font:400 11px var(--mono);letter-spacing:.1em;color:var(--amber)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.num{padding:20px 20px 20px 0}
+.num b{display:block;font-family:var(--serif);font-size:52px;line-height:1;font-weight:400;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.num span{display:block;font-size:14px;color:var(--ink-2);margin-top:8px}
+.note{font-size:14px;color:var(--ink-3)}
+ul{margin:0 0 16px;padding-left:20px;color:var(--ink-2)}
+li{margin-bottom:6px}
+footer{margin-top:84px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:36px 0 0}
+.facts div{padding:18px 16px 18px 0}.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-size:34px;font-weight:400;line-height:1;letter-spacing:-.01em}
+.facts span{display:block;font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:8px}
+.gaps{display:grid;gap:0;margin:26px 0;border-top:1px solid var(--line);counter-reset:g}
+.gap{counter-increment:g;display:grid;grid-template-columns:34px 1fr;gap:10px;border-bottom:1px solid var(--line);padding:18px 0}
+.gap::before{content:"0" counter(g);font:400 11px var(--mono);letter-spacing:.1em;color:var(--ink-3);padding-top:5px}
+.gap h3{margin:0 0 4px}.gap p{margin:0;font-size:16px}
+table.t{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+table.t th{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.t td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+table.t td:first-child{color:var(--ink)}
+table.t .n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t td.n{color:var(--ink)}
+table.t tr.hl td{background:rgba(111,134,255,.07)}
+table.t small{display:block;font-size:12.5px;color:var(--ink-3)}
+.scroll{overflow-x:auto}
+pre.code{margin:22px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#0A0C13;font:400 13px/1.65 var(--mono);color:#C9D2E6;overflow-x:auto;white-space:pre;tab-size:2}
+pre.code .c{color:var(--ink-3)}pre.code .k{color:#AEBBFF}pre.code .s{color:#E8D9A8}
+code{font:400 .88em var(--mono);color:var(--ink)}
+.callout{margin:26px 0;padding:20px 22px;border:1px solid rgba(111,134,255,.4);border-radius:14px;background:rgba(111,134,255,.06)}
+.callout small{font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#AEBBFF;display:block;margin-bottom:8px}
+.callout p{margin:0;font-family:var(--serif);font-size:25px;line-height:1.2;color:var(--ink);letter-spacing:-.005em}
+.dia{margin:34px 0;border:1px solid var(--line);border-radius:14px;background:#0A0C13;padding:10px;overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:760px;height:auto}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vs>div{padding:22px 22px 20px}.vs>div+div{border-left:1px solid var(--line)}
+.vs h3{font-family:var(--serif);font-size:28px;font-weight:400;margin:0 0 2px}
+.vs .w{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+.vs dl{margin:0;display:grid;gap:11px}.vs dt{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}.vs dd{margin:2px 0 0;font-size:15px;color:var(--ink-2);line-height:1.45}
+.vs .u h3{color:#F5E6C8}.vs .o h3{color:#AEBBFF}
+.join{margin:-8px 0 26px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;font-size:16px;color:var(--ink-2)}
+.join b{color:var(--ink);font-weight:500}
+ol.src{margin:18px 0;padding-left:20px;font-size:14px;color:var(--ink-3)}ol.src li{margin-bottom:8px}ol.src a{color:var(--ink-2)}
+sup a{color:#AEBBFF;text-decoration:none;font:400 11px var(--mono);padding:0 1px}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.vs{grid-template-columns:1fr}.vs>div+div{border-left:0;border-top:1px solid var(--line)}.callout p{font-size:21px}table.t{font-size:14px}}
+.glance td:last-child{white-space:nowrap;text-align:right}.glance td:last-child a{color:var(--accent,#6F86FF);text-decoration:none;font-size:14px}.glance td:last-child a::after{content:" \2192"}
+</style>
+<style>/* no single word left alone on the last line */
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dd,td,figcaption,blockquote,.lede{text-wrap:pretty}
+</style>
+<style>/* PRD pages */
+h2[data-n]::before{content:attr(data-n);display:block;font:400 10.5px var(--mono);letter-spacing:.2em;color:var(--ink-3);margin-bottom:12px}
+table.meta{width:100%;border-collapse:collapse;margin:28px 0 0;font-size:14.5px;border-top:1px solid var(--line)}
+table.meta td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+table.meta td:nth-child(odd){font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);width:18%;padding-top:13px}
+.docnote{font-size:14px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:14px;margin-top:20px}
+.doclist{margin:26px 0;border-top:1px solid var(--line)}
+.doclist a.d{display:block;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.doclist .t{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.doclist h3{font-family:var(--serif);font-size:28px;font-weight:400;margin:6px 0 4px;color:var(--ink)}
+.doclist p{margin:0;font-size:15.5px}
+.doclist a.d:hover h3{color:#AEBBFF}
+ol.rules li span{display:block}
+@media(max-width:700px){table.t,table.meta{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><img src="brand/outpost-wordmark.svg" alt="Outpost"><span>Documents</span></a><nav><a class="btn ghost" href="case-study.html">Case study</a><a class="btn ghost" href="documents.html">Documents</a><a class="btn" href="./">Open the demo</a></nav></header>
+<div class="col">
+<small class="k">Product requirements document · Product · Example</small><h1>Outpost v1: <em>a control room for AI agents.</em></h1><p class="lede">The product-level PRD: the person it is for, the four problems it solves, nine capabilities in scope, the promises the decision engine must keep, and how a pilot is judged.</p><table class="meta"><tbody><tr><td>Product</td><td>Outpost</td><td>Type</td><td>Product PRD</td></tr><tr><td>Author</td><td>Murtuza, product manager</td><td>Version</td><td>1.0, 16 November 2026</td></tr><tr><td>Status</td><td>v1 built in demo</td><td>Feature PRDs</td><td><a href="prd-gate-alerts.html">Gate alerts</a> · <a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Governed agents</a></td></tr></tbody></table><p class=docnote>An example PRD written for the case study. Outpost has no users yet, the crew is simulated, Kestrel Mutual is made up, and reviewers are roles, not people.</p>
+<h2 data-n="01  SUMMARY" id="summary">Let agents work alone, within limits they earn, and never lose track of who needs a person.</h2>
+<p>Companies now run crews of AI agents that sort claims, answer customers and move money. The person who answers for that crew has a manager's problem and none of a manager's tools: they cannot see which agent is waiting on them, and agents tend to get everything or nothing.</p>
+<p>Outpost v1 is the control room for that person. Each agent acts alone up to a limit it has earned through clean work. Anything risky waits at the Gate for a person's yes. Every decision is logged with the rule that fired, and any change to the limits can be tested on replayed shifts before it is applied.</p>
+<div class="callout"><small>The one rule</small><p>One plain function decides allow, hold or stop. No model is in the path.</p></div>
+
+<h2 data-n="02  PROBLEM AND EVIDENCE" id="problem">Four problems an operations lead cannot solve with logs.</h2>
+<table class="t"><thead><tr><th>Problem</th><th>Evidence</th></tr></thead><tbody>
+  <tr><td>They cannot see who needs them</td><td>A blocked agent looks like a busy one. In simulation, a crew whose person never answers ships a third of what it could (28 against 83 tasks a shift).</td></tr>
+  <tr><td>Agents have no limits of authority</td><td>53% of organizations said their agents had gone beyond intended permissions (Cloud Security Alliance, 2026, commissioned by Zenity).</td></tr>
+  <tr><td>Approving everything does not scale</td><td>With enough agents, reviewers stop reading and start clicking.</td></tr>
+  <tr><td>Nobody knows what a rule change will do</td><td>Limits are raised in production and judged afterwards.</td></tr>
+</tbody></table>
+<p class="note">Five discovery conversations backed the direction: approval should follow how much damage a mistake can do and whether it can be undone, and trust is earned on evidence. They also named two gaps Outpost does not yet cover: rebuilding what happened, and handing off a stuck case.</p>
+
+<h2 data-n="03  USERS" id="users">Built for the person who answers for the crew's output.</h2>
+<table class="t"><thead><tr><th>User</th><th>Job</th><th>What v1 gives them</th></tr></thead><tbody>
+  <tr><td>Operations lead (buyer and primary user)</td><td>Keep the crew shipping, safely</td><td>Who is working, who is waiting, and a yes in one click</td></tr>
+  <tr><td>Approver on shift</td><td>Answer holds quickly and correctly</td><td>The amount, the rule that fired and the bot's trust level, in one view</td></tr>
+  <tr><td>Agent owner</td><td>Know what their agent may do alone</td><td>An authority table and a visible trust level</td></tr>
+  <tr><td>Auditor</td><td>Check that every risky action had a person's yes</td><td>An append-only logbook that checks its own promises</td></tr>
+</tbody></table>
+
+<h2 data-n="04  GOALS AND NON-GOALS" id="goals">More work per person, with every yes accounted for.</h2>
+<div class="cards">
+  <div class="card"><h3>Goals</h3><p>Make "who needs me?" impossible to miss. Let agents earn more authority with evidence. Hold anything irreversible or outside the company for a person, always. Let a lead price a limit change before applying it.</p></div>
+  <div class="card"><h3>Non-goals</h3><p>Judging whether the work itself is right: that belongs to the agent's tests or a person at the Gate. Deciding which AI is allowed in: that is Umbra. Blocking unsafe content: security tools such as Zenity can sit alongside. Any model in the decision.</p></div>
+</div>
+
+<h2 data-n="05  PRODUCT PRINCIPLES" id="principles">Six rules the design keeps.</h2>
+<ol class="rules">
+  <li><span><strong>One decision point.</strong> Every action passes through decide(action, bot, authority). The 3D base, the list and the lab all read the same state.</span></li>
+  <li><span><strong>Trust is earned, and visible.</strong> Supervised to Trusted after 3 clean runs, Autonomous after 8. Money trust is earned on money tasks only.</span></li>
+  <li><span><strong>Some rules never switch off.</strong> Anything sent outside, anything irreversible, and money over $1,000 always wait for a person.</span></li>
+  <li><span><strong>Quiet until a person is needed.</strong> Amber means one thing: work that needs you.</span></li>
+  <li><span><strong>The list is one click away.</strong> A 3D view is for noticing, not searching.</span></li>
+  <li><span><strong>Test before you apply.</strong> No limit change without the option to replay it first.</span></li>
+</ol>
+
+<h2 data-n="06  SCOPE OF V1" id="scope">Nine capabilities, and what is deferred.</h2>
+<table class="t"><thead><tr><th>Capability</th><th>What it does</th><th>Priority</th><th>Detail</th></tr></thead><tbody>
+  <tr><td>The Gate</td><td>Holds risky actions for a person's yes, with the reason shown</td><td>P0</td><td>Built</td></tr>
+  <tr><td>Authority table and trust</td><td>Spending limit per trust level, earned through clean runs</td><td>P0</td><td>Built</td></tr>
+  <tr><td>The Vault and badges</td><td>Stops any tool not on a bot's badge before it runs</td><td>P0</td><td>Built</td></tr>
+  <tr><td>Logbook</td><td>Records every decision and checks itself against three promises</td><td>P0</td><td>Built</td></tr>
+  <tr><td>Roll call</td><td>The same crew as a plain list, with the same actions</td><td>P0</td><td>Built</td></tr>
+  <tr><td>Autonomy lab</td><td>Replays 20 shifts as now and as drafted, side by side</td><td>P1</td><td>Built</td></tr>
+  <tr><td>3D base</td><td>Status as a place: who is at the Gate, who was stopped</td><td>P1</td><td>Built; a bet to test against the list</td></tr>
+  <tr><td>Docking from Umbra</td><td>Receives approved agents with owner, model, badge and limit</td><td>P1</td><td><a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Ecosystem PRD</a></td></tr>
+  <tr><td>Gate alerts</td><td>Reaches the person when a bot waits too long</td><td>P1</td><td><a href="prd-gate-alerts.html">Feature PRD</a></td></tr>
+  <tr><td>Squads</td><td>Crews of eighty, grouped</td><td>Deferred</td><td>Until a pilot team runs that many</td></tr>
+</tbody></table>
+
+<h2 data-n="07  NON-FUNCTIONAL REQUIREMENTS" id="nfr">Promises that must hold under any input.</h2>
+<table class="t"><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody>
+  <tr><td>Determinism</td><td>The same action, bot and table always get the same answer. The same seed always replays the same history.</td></tr>
+  <tr><td>Safety under random input</td><td>No locked rule or badge bypassed across 20,000 random actions. Raising a limit never turns an allowed action into a held one.</td></tr>
+  <tr><td>Speed and cost</td><td>A decision in about two microseconds, at no cost per action.</td></tr>
+  <tr><td>Audit</td><td>The logbook is append-only and survives rewind. It exports and checks itself.</td></tr>
+  <tr><td>Fail safe</td><td>A broken authority table becomes the nearest valid one, never a looser one.</td></tr>
+</tbody></table>
+
+<h2 data-n="08  SUCCESS METRICS" id="metrics">One goal: more work per supervisor, with nothing past its limit.</h2>
+<table class="t"><thead><tr><th>Metric</th><th>Role</th><th>Target</th></tr></thead><tbody>
+  <tr><td>Tasks shipped per supervisor hour</td><td>North star</td><td>Up 20% on the current process</td></tr>
+  <tr><td>Median time to answer at the Gate</td><td>Leading</td><td>Under 30 seconds</td></tr>
+  <tr><td>Money moved alone above a bot's limit</td><td>Guardrail</td><td>Zero, always</td></tr>
+  <tr><td>Interruptions per shift after a lab-backed change</td><td>Efficiency</td><td>Down 25%, within the agreed exposure cap</td></tr>
+</tbody></table>
+<p class="note">Targets for a pilot with one claims team, not results. Stop and rethink if supervisors stop opening Outpost by week two, or keep approving everything in chat.</p>
+
+<h2 data-n="09  RELEASE PLAN, RISKS AND OPEN QUESTIONS" id="release">Connect one real agent before anything else.</h2>
+<ol class="rules">
+  <li><span><strong>First:</strong> measure, by hand, how long one team's agents wait for a yes. If the wait is short, the case for the base and the lab is weak.</span></li>
+  <li><span><strong>Then:</strong> put the decision call in front of one real agent's tools, and prove every tool call passes through it.</span></li>
+  <li><span><strong>Then:</strong> Gate alerts, and the lab replaying the team's real logbook instead of simulated work.</span></li>
+</ol>
+<table class="t"><thead><tr><th>Risk</th><th>Response</th></tr></thead><tbody>
+  <tr><td>A real runtime calls tools around the decision point</td><td>Verify on the first real connection. Until then the claim covers the demo only.</td></tr>
+  <tr><td>The 3D scene is slower than a list</td><td>Time eight supervisors on both. If the scene loses, the list becomes the default.</td></tr>
+  <tr><td>Teams build these controls into their own framework</td><td>Lead with what frameworks lack: earned limits, one queue of who is waiting, and the lab.</td></tr>
+</tbody></table>
+<p><strong>Open questions.</strong> Is the buyer an operations lead or the engineers who built the agents? Do real supervisors answer in seconds, or minutes? Which narrower first product wins: approvals, handoff or the audit trail?</p>
+
+<h2 data-n="RELATED DOCUMENTS">Where this fits.</h2><ul><li><a href="prd-gate-alerts.html">Feature PRD: Gate alerts</a>: reach the person before the crew stalls</li><li><a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Feature PRD: Governed agents, Umbra and Outpost</a>: how approved agents arrive and stay accountable</li><li><a href="https://murtuzabuilds.com/umbra/prd-umbra.html">Umbra v1 product PRD</a>: the product that decides which agents get in</li><li><a href="documents.html">All Outpost documents</a></li></ul>
+</div>
+<footer><span>Example documents for Outpost, a concept product I designed and built. <a href="documents.html">All documents</a></span><span>Fictional company, simulated bots. No users yet.</span></footer>
+</div>
+<script>/* keep the last two words of a paragraph, cell or heading together, so no single word sits alone on the last line */
+(function(){var run=function(){document.querySelectorAll('p,li,dd,td,figcaption,blockquote,h2,h3').forEach(function(e){if(e.closest('svg,pre,code,[contenteditable]'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,last=null;while(n=w.nextNode()){if(/\S/.test(n.textContent))last=n}
+if(!last||(e.textContent||'').trim().split(/\s+/).length<4)return;var t=last.textContent,m=t.match(/^([\s\S]*?)(\S+) (\S+\s*)$/);if(m&&(m[2]+m[3]).trim().length<=24)last.textContent=m[1]+m[2]+' '+m[3];});};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();addEventListener('load',function(){run();setTimeout(run,1500);});})();</script>
+</body>
+</html>

@@ -101,7 +101,7 @@ p,li,dd,td,figcaption,blockquote,.lede{text-wrap:pretty}
 <div class="wrap">
   <header>
     <a class="brand" href="./"><img src="brand/outpost-wordmark.svg" alt="Outpost"><span>Case study</span></a>
-    <nav><a class="btn" href="./">Open the interactive demo</a><a class="btn ghost" href="https://github.com/murtuzabuilds/outpost">Code</a></nav>
+    <nav><a class="btn" href="./">Open the interactive demo</a><a class="btn ghost" href="documents.html">Read the PRDs</a><a class="btn ghost" href="https://github.com/murtuzabuilds/outpost">Code</a></nav>
   </header>
 
   <div class="col">
@@ -381,7 +381,7 @@ p,li,dd,td,figcaption,blockquote,.lede{text-wrap:pretty}
       <div><dt>Uses AI to</dt><dd>Nothing. There is no model anywhere in the decision.</dd></div>
       <div><dt>Success is</dt><dd>More work shipped per person, with every yes accounted for.</dd></div></dl></div>
   </div>
-  <div class="join col"><b>Where they meet.</b> Umbra decides what AI gets in; Outpost runs the agents that got in. Umbra's last step with an agent is to approve it, name its owner, pick the approved model it runs on and list what it may touch. That is exactly what Outpost needs to put a bot on the crew: an owner and a badge. Umbra decides which agents get in. Outpost is where they go to work. Both demos run at Kestrel Mutual, a fictional insurer. When a person approves an agent in Umbra, it flies into Outpost carrying the owner, permissions and money limit Umbra gave it. Every bot on the crew is an agent Umbra already approved. It works the other way too: when a person pauses a model in Umbra, every bot here that runs on it stops, work someone else can do goes to the rest of the crew, work only those bots can do waits in the Inbox until they are back, and they can only be resumed in Umbra.</div>
+  <div class="join col"><b>Where they meet.</b> Umbra decides what AI gets in; Outpost runs the agents that got in. Umbra's last step with an agent is to approve it, name its owner, pick the approved model it runs on and list what it may touch. That is exactly what Outpost needs to put a bot on the crew: an owner and a badge. Umbra decides which agents get in. Outpost is where they go to work. Both demos run at Kestrel Mutual, a fictional insurer. When a person approves an agent in Umbra, it flies into Outpost carrying the owner, permissions and money limit Umbra gave it. Every bot on the crew is an agent Umbra already approved. It works the other way too: when a person pauses a model in Umbra, every bot here that runs on it stops, work someone else can do goes to the rest of the crew, work only those bots can do waits in the Inbox until they are back, and they can only be resumed in Umbra. The full contract between the two products, and the audit trail it gives a regulator, is in the <a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Governed agents PRD</a>.</div>
 
   <div class="col">
     <h2>Docking from Umbra, the trace and red team drills</h2>
@@ -437,6 +437,7 @@ p,li,dd,td,figcaption,blockquote,.lede{text-wrap:pretty}
       <tr><td>Replay real shifts in the lab<small>Replay last week's logbook instead of simulated work. This is the version an operations team would trust.</small></td><td class="n">8</td><td class="n">2</td><td class="n">70%</td><td class="n">3</td><td class="n">3.7</td></tr>
       <tr><td>Squads for crews of eighty<small>Eight bots read well. Eighty will not. Squads you can open, each with its own authority table.</small></td><td class="n">2</td><td class="n">2</td><td class="n">50%</td><td class="n">6</td><td class="n">0.3</td></tr>
     </table></div>
+    <p>I wrote up the third item as a feature PRD: <a href="prd-gate-alerts.html">Gate alerts</a>, built on the lab's finding that answer time drives output. The <a href="prd-outpost.html">product PRD</a> and the rest are in <a href="documents.html">Documents</a>.</p>
     <p><strong>Deferred on purpose: squads.</strong> It is the most visible feature on the list, and almost no pilot team runs eighty agents yet. I would build it when one does. <strong>Not on the list at all:</strong> a model that makes the allow, hold or stop decision. It would make a good demo and would break the promise that the same action always gets the same answer.</p>
     <p><strong>The cheaper test I would run first.</strong> I built Outpost before testing it with a team. The smaller first test would have been to take one team's approval log and measure, by hand, how long agents wait for a yes. If the wait is short, the case for the base and the lab is weak. It is still the first thing I would do now.</p>
 
