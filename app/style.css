@@ -7,7 +7,7 @@
   --sky:radial-gradient(110% 72% at 50% 116%,#1A2340 0%,#0B0E1A 40%,#05060A 78%);
   --display:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ui:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --mono:"Geist","Inter",system-ui,sans-serif;
   --g:16px; --r:12px;
 }
 html,body{height:100%}

@@ -280,7 +280,7 @@ export function buildWorld(scene) {
     const c = scr.g; c.clearRect(0, 0, 320, 200);
     c.fillStyle = 'rgba(5,7,15,.94)'; rr(c, 4, 4, 312, 192, 10); c.fill();
     c.strokeStyle = task ? P.accent : 'rgba(234,241,255,.25)'; c.lineWidth = 3; rr(c, 4, 4, 312, 192, 10); c.stroke();
-    c.font = '600 17px "JetBrains Mono", monospace'; c.fillStyle = task ? P.accent : 'rgba(234,241,255,.45)';
+    c.font = '600 17px "Geist","Inter",system-ui,sans-serif'; c.fillStyle = task ? P.accent : 'rgba(234,241,255,.45)';
     c.fillText(task ? task.id + '  IN PROGRESS' : 'BENCH FREE', 20, 34);
     if (!task) { c.fillStyle = 'rgba(234,241,255,.16)'; for (let i = 0; i < 4; i++) rr(c, 20, 56 + i * 30, 180 + (i % 2) * 70, 12, 6), c.fill(); scr.tex.needsUpdate = true; return; }
     c.font = '600 19px "Geist", system-ui, sans-serif'; c.fillStyle = P.ice;
