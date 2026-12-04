@@ -305,7 +305,8 @@ export function boot(root = document, opts = {}) {
     if (!added.length) return [];
     applyModelPause(pausedModels(), true);       // a bot that runs on a model paused in Umbra lands paused
     if (mode !== 'live') goLive();
-    follow = null; fly = W.center('dock').clone().setY(3); dirty = true;
+    if (!o.stay) { follow = null; fly = W.center('dock').clone().setY(3); }   // a handoff found on load docks in place, so the base stays centred
+    dirty = true;
     say(`${names(added)} ${added.length > 1 ? 'are' : 'is'} docking from Umbra${o.sample ? ' (a sample handoff)' : ''}. ${added.length > 1 ? 'Each starts' : 'It starts'} Supervised, with the badge Umbra approved.`);
     return added;
   }
@@ -450,7 +451,7 @@ export function boot(root = document, opts = {}) {
       sim.step(dt); snapAcc += dt;
       if (snapAcc >= 0.5) { snapAcc = 0; snaps.push(sim.snapshot()); if (snaps.length > MAXSNAP) snaps.shift(); dirty = true; }
       if (sim.fx.length) { drain(); dirty = true; }
-      if (pendingDock && now - bootAt > 900) { const p = pendingDock; pendingDock = null; dockAll(p); }
+      if (pendingDock && now - bootAt > 900) { const p = pendingDock; pendingDock = null; dockAll(p, { stay: true }); }
       if (drillWatch) {                                  // open the trace of whichever bot picks up the drill
         const t = sim.state.tasks[drillWatch];
         if (!t || t.status === 'done' || t.status === 'returned') drillWatch = null;
