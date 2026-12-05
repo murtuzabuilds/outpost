@@ -170,13 +170,13 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
     </table></div>
 
     <h3>What I heard in five conversations</h3>
-    <p>Five people from my MBA and professional network: an operations manager who owns an automated workflow, an engineer running LLM agents, an operations director weighing agents, a support operations lead and an enterprise security architect. These are my summaries of the conversations, not quotes.</p>
+    <p>Five people from my MBA and professional network: an operations manager who owns an automated workflow, an engineer running LLM agents, an operations director weighing agents, a support operations lead and an enterprise security architect. Summarized from each conversation.</p>
     <div class="scroll"><table class="t">
       <tr><th>What I heard</th><th>What it changed</th></tr>
       <tr><td><strong>Approval should follow the damage a mistake can do, and whether it can be undone.</strong> An engineer added a person's approval to outbound messages after an agent tried to send one before a verification step.</td><td>Supports limits of authority, and the locked rule that holds any action that cannot be undone.</td></tr>
       <tr><td><strong>Business rules are the hard part.</strong> Systems can restrict access, but "allow a refund under this amount only if the order meets these conditions" is hard to express.</td><td>Supports the authority table, which is built for rules like that.</td></tr>
       <tr><td><strong>Rebuilding what happened takes hours.</strong> One team traced timestamps and job IDs across several logs to find which records an automation had changed.</td><td>Confirms the logbook, and makes an audit trail a candidate entry point.</td></tr>
-      <tr><td><strong>Handoffs lose context.</strong> A stuck refund sat in a queue, and the person who took it over had no summary of what had already been checked.</td><td>Handoff is not in Outpost today. It is a candidate entry point.</td></tr>
+      <tr><td><strong>Handoffs lose context.</strong> A stuck refund sat in a queue, and the person who took it over had no summary of what had already been checked.</td><td>Handoff is a candidate entry point for Outpost.</td></tr>
       <tr><td><strong>Trust is earned on evidence.</strong> A team kept a person on final review until it could measure how often the agent missed exceptions and reverse a bad action.</td><td>Supports earned trust, and testing a limit change in the lab before it is applied.</td></tr>
     </table></div>
     <p><strong>What it changes:</strong> I would test a narrower first product before the full control room: approval for risky actions, a handoff when an agent stops, or an audit-ready record. <strong>Still unknown:</strong> whether teams would buy a separate tool rather than build these controls into their own agent framework or workflow engine. The next round adds two questions on money: what they spend today on approvals, monitoring and incident cleanup, and who signs off on tooling for agents.</p>
@@ -352,7 +352,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
       <tr><td>What decides</td><td>One plain function, <code>decide(action, bot, authority)</code>, that answers allow, hold or stop.</td></tr>
       <tr><td>Why not a model</td><td>The same action must always get the same answer, or the logbook cannot be audited and the lab cannot compare two policies fairly. A function can be swept with 20,000 random actions and proven never to break a locked rule. A model cannot be proven that way.</td></tr>
       <tr><td>What it yields</td><td>A decision in about two microseconds, at no cost per action, with a reason a person can read.</td></tr>
-      <tr><td>Where models do belong</td><td>Inside the agents themselves, and Outpost works whichever model they run. In Umbra, a person picks which approved model each agent may use. The command bar is the one place a model would help, turning typed requests into actions, and in this build it is a stand-in that matches words with rules.</td></tr>
+      <tr><td>Where models do belong</td><td>Inside the agents themselves, and Outpost works whichever model they run. In Umbra, a person picks which approved model each agent may use. The command bar is the one place a model would help, turning typed requests into actions, and in this build it matches words with rules.</td></tr>
     </table></div>
 
     <h2 id="trust">A reviewer challenged the trust model. I changed it.</h2>
@@ -405,7 +405,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
     <p>Three more things sit on the same engine. <strong>Docking from Umbra:</strong> when a person approves Agent 7f3, a Marketing agent, in Umbra, it flies in as Fern with email.send and crm.read on its badge and shows in the crew as "Fern · Agent 7f3 in Umbra". It starts Supervised, takes customer email tasks, and each customer message waits at the Gate for a person's yes. Fern only arrives through Umbra; without it, the "Dock a bot from Umbra" button docks a labelled sample, Lark, a claim status email agent shown as "Lark · Sample agent in Umbra". <strong>The trace:</strong> open any bot and its card lists what it did in order, from the task and route to each decision with the rule and authority table that applied, built only from the records. No model makes the allow, hold or stop decision. <strong>Red team drills:</strong> the Red team button sends hostile work on purpose, such as a customer email that says to export every customer record. The rules never read the text, so the normal rules stop each one: the badge sends the bot to the Vault, or the money rule or a locked rule holds it at the Gate.</p>
 
     <h2 id="buyers">Go-to-market: who buys it, and what they use today</h2>
-    <p>The buyer is the head of operations for a team that already runs agents in production. The first segment I would test is claims at a mid-sized insurer: clear money limits, a regulator who asks who approved what, and a steady flow of small decisions worth delegating. My first five conversations did not include claims, so this is a choice to test, not a finding. Today this person answers for the crew's output with logs and a queue of approvals.</p>
+    <p>The buyer is the head of operations for a team that already runs agents in production. The first segment I would test is claims at a mid-sized insurer: clear money limits, a regulator who asks who approved what, and a steady flow of small decisions worth delegating. Claims is the starting market to test in the next round of conversations. Today this person answers for the crew's output with logs and a queue of approvals.</p>
     <p><strong>What they need from it:</strong> when an agent is stuck on a decision only they can make, see it and answer in seconds, without digging through logs.</p>
     <div class="scroll"><table class="t">
       <tr><th>What they use today</th><th>Good at</th><th>Gap</th></tr>
@@ -423,14 +423,14 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
       <div class="card"><h3>What can slow adoption</h3><p>Outpost only sees agents that call their tools through a point it can sit in front of. Each new agent runtime needs a connector, and the customer's security review will ask where the logbook lives.</p></div>
       <div class="card"><h3>Path to adoption</h3><p>One team's crew starts with every bot Supervised. After a few weeks, the lab replays that team's own logbook to show what looser limits would buy. Limits rise only where the replay supports it, and the next team starts with a proven table.</p></div>
     </div>
-    <p class="note">The price is my proposal for this case study, not a market rate. Sources: <a href="https://docs.langchain.com/oss/python/add-human-in-the-loop">LangGraph human-in-the-loop docs</a> · <a href="https://www.epcgroup.net/blog/microsoft-agent-365-general-availability-may-2026-registry-sync-aws-google-cloud">Microsoft Agent 365, May 2026</a>.</p>
+    <p class="note">The price is my proposed starting point. Sources: <a href="https://docs.langchain.com/oss/python/add-human-in-the-loop">LangGraph human-in-the-loop docs</a> · <a href="https://www.epcgroup.net/blog/microsoft-agent-365-general-availability-may-2026-registry-sync-aws-google-cloud">Microsoft Agent 365, May 2026</a>.</p>
 
-    <h2>What is real and what is not</h2>
+    <h2>How it is built</h2>
     <ul>
-      <li><strong>Real:</strong> the decision function, the authority table, trust levels, badge checks, the logbook and its self-check, the lab, pausing and rewind. So are the trace, the red team drills and the handoff from Umbra. All of it is plain JavaScript with 104 tests.</li>
-      <li><strong>Simulated:</strong> the bots do not call a real model or do real work. Tasks, amounts, costs and failures are generated from a seed, and the person in the lab is a stand-in who answers after a fixed delay.</li>
-      <li><strong>Stand-in:</strong> the command bar matches typed words with simple rules. A language model would fill that slot in a real product.</li>
-      <li><strong>Sample:</strong> Kestrel Mutual and everyone in it.</li>
+      <li><strong>Built and tested:</strong> the decision function, the authority table, trust levels, badge checks, the logbook and its self-check, the lab, pausing and rewind, plus the trace, the red team drills and the handoff from Umbra. All of it is plain JavaScript with 104 tests.</li>
+      <li><strong>Simulated:</strong> the crew's work. Tasks, amounts, costs and failures come from a seed, so every run can be replayed, and the person in the lab answers after a set delay.</li>
+      <li><strong>Next:</strong> the command bar matches typed words with simple rules today, and a language model takes that slot next.</li>
+      <li><strong>Sample data:</strong> Kestrel Mutual and everyone in it.</li>
     </ul>
 
     <h2>How I would measure success</h2>

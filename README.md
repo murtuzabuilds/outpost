@@ -121,7 +121,7 @@ Models flow the other way too. Umbra decides which models agents may run on, and
 ## What is simulated
 
 - Kestrel Mutual is a demo company.
-- The bots do not call a real model and do no real work. Tasks, amounts, costs and failures are generated from a seed, and the person in the lab is a stand-in who answers after a fixed delay.
+- The bots do not call a real model and do no real work. Tasks, amounts, costs and failures are generated from a seed, and the person in the lab answers after a set delay.
 - The command bar matches typed words with plain rules. In a real product a language model would fill that slot.
 - A bot docked from Umbra is simulated like the rest of the crew. The rules it arrived with are shown as Umbra wrote them; Outpost enforces its badge and its money ceiling, not the free text.
 - The decision function, the authority table, trust levels, badge checks, the logbook, its self-check, the lab, the trace, the red team drills and the handoff parser are real code with tests.
