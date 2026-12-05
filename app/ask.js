@@ -28,7 +28,7 @@ export function ask(text, api) {
   }
   if (/spen[dt]|cost|how much|bill\b|budget/.test(q) && !bot) {
     const st = s.stats;
-    return `$${st.spend.toFixed(2)} in simulated model cost so far, for ${st.shipped} task${st.shipped === 1 ? '' : 's'} shipped. It is made-up demo money, not a real bill.`;
+    return `$${st.spend.toFixed(2)} in simulated model cost so far, for ${st.shipped} task${st.shipped === 1 ? '' : 's'} shipped. It is demo money from the simulation.`;
   }
   if (/\b(resume|unpause|carry on|continue|wake)\b/.test(q)) {
     if (bot) { api.sim.resume(bot.id); api.select(bot.id); return `${bot.name} is back at work.`; }

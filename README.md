@@ -5,9 +5,9 @@
 
 ![Outpost: a floating base where eight bots carry work between stations](docs/overview.webp)
 
-Outpost is a concept product I designed and built. It is the control room for the person who runs a company's approved AI agents day to day. Each bot acts alone up to a limit it has earned, and anything risky waits at the Gate for a person's yes. It shows who on the crew is working and who is waiting, keeps a record of every decision, and lets you test a change to those limits on replayed shifts before it is applied.
+Outpost is a product I designed and built. It is the control room for the person who runs a company's approved AI agents day to day. Each bot acts alone up to a limit it has earned, and anything risky waits at the Gate for a person's yes. It shows who on the crew is working and who is waiting, keeps a record of every decision, and lets you test a change to those limits on replayed shifts before it is applied.
 
-Both Outpost and [Umbra](https://murtuzabuilds.com/umbra/) run at Kestrel Mutual, a fictional insurer. When a person approves an agent in Umbra, it flies into Outpost carrying the owner, permissions and money limit Umbra gave it. All eight bots on the crew are agents Umbra already approved.
+Both Outpost and [Umbra](https://murtuzabuilds.com/umbra/) run at Kestrel Mutual, a demo insurer. When a person approves an agent in Umbra, it flies into Outpost carrying the owner, permissions and money limit Umbra gave it. All eight bots on the crew are agents Umbra already approved.
 
 ## Why I built it
 
@@ -112,7 +112,7 @@ I built two products about AI inside a company because they are two different jo
 | Timescale | Weeks and quarters | Seconds and minutes |
 | Uses AI to | Draft rules and summarise incidents | Nothing. No model is in the decision |
 
-**Where they meet:** Umbra decides what AI gets in; Outpost runs the agents that got in. Umbra's last step with an agent is to approve it, name its owner, pick the approved model it runs on and list what it may touch. That is what Outpost needs to put a bot on the crew: an owner and a badge. Umbra decides which agents get in. Outpost is where they go to work. Both demos use the same fictional insurer, Kestrel Mutual.
+**Where they meet:** Umbra decides what AI gets in; Outpost runs the agents that got in. Umbra's last step with an agent is to approve it, name its owner, pick the approved model it runs on and list what it may touch. That is what Outpost needs to put a bot on the crew: an owner and a badge. Umbra decides which agents get in. Outpost is where they go to work. Both demos use the same demo insurer, Kestrel Mutual.
 
 The handoff is a small contract. Umbra writes `{"v":1,"agents":[...]}` to the localStorage key `umbra.outpost.handoff` (both sites share an origin) and also opens Outpost with `#dock=` and the same object as base64url, for testing across ports. Outpost reads the hash first, then storage, and treats both as untrusted: `src/handoff.js` checks every field, drops tools it does not know, cuts text to length, ignores anything malformed and docks at most three bots. Undocking a bot also removes it from the stored handoff.
 
@@ -120,7 +120,7 @@ Models flow the other way too. Umbra decides which models agents may run on, and
 
 ## What is simulated
 
-- Kestrel Mutual is fictional.
+- Kestrel Mutual is a demo company.
 - The bots do not call a real model and do no real work. Tasks, amounts, costs and failures are generated from a seed, and the person in the lab is a stand-in who answers after a fixed delay.
 - The command bar matches typed words with plain rules. In a real product a language model would fill that slot.
 - A bot docked from Umbra is simulated like the rest of the crew. The rules it arrived with are shown as Umbra wrote them; Outpost enforces its badge and its money ceiling, not the free text.

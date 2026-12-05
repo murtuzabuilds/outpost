@@ -140,12 +140,12 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
       <tr><td>Decisions</td><td>No model in the decision. Trust to move money is earned on money tasks, with a locked $1,000 ceiling. Squads deferred.</td><td><a href="#trust">Decisions</a></td></tr>
       <tr><td>Evidence</td><td>104 tests of the decision rules, including 20,000 random actions with no bypass. The lab figures come from a seeded simulation.</td><td><a href="#proves">What it proves</a></td></tr>
       <tr><td>What is proven</td><td>Proven: the decision rules hold, in 104 tests. Heard in five conversations: approval should follow impact and reversibility, and rebuilding what happened and handing off a stuck case are real gaps. Still assumed: that teams would buy a separate tool rather than build these controls themselves.</td><td><a href="#assumptions">Assumptions</a></td></tr>
-      <tr><td>Next step</td><td>Pick the narrower first product discovery points to (approval, handoff or audit trail), then connect one real agent. No users yet.</td><td><a href="#next">Next</a></td></tr>
+      <tr><td>Next step</td><td>Pick the narrower first product discovery points to (approval, handoff or audit trail), then connect one real agent.</td><td><a href="#next">Next</a></td></tr>
     </table></div>
 
   </div>
 
-  <figure><img src="docs/overview.webp" alt="The Outpost base seen from above: eight bots moving between stations, with one waiting at the Gate" width="1440" height="900"><figcaption>The base at Kestrel Mutual, a fictional insurer. Juno is waiting at the Gate with a refund over its limit.</figcaption></figure>
+  <figure><img src="docs/overview.webp" alt="The Outpost base seen from above: eight bots moving between stations, with one waiting at the Gate" width="1440" height="900"><figcaption>The base at Kestrel Mutual, a demo insurer. Juno is waiting at the Gate with a refund over its limit.</figcaption></figure>
 
   <div class="col">
     <h2 id="problem">The problem</h2>
@@ -160,7 +160,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
     <p>These are operations problems, not security ones. The question is not "is this AI allowed in the building?" It is "the agents we chose are working right now. What needs me?"</p>
 
     <h2 id="assumptions">What I am assuming, and how I would test it</h2>
-    <p>Outpost is a personal project with no users yet. The crew is simulated. These are the bets underneath it, the first test for each, and the result that would change the product.</p>
+    <p>Outpost is a personal project. The crew is simulated. These are the bets underneath it, the first test for each, and the result that would change the product.</p>
     <div class="scroll"><table class="t">
       <tr><th>Assumption</th><th>How I would test it</th><th>What would change my mind</th></tr>
       <tr><td>Someone outside engineering answers for what a crew of agents does.</td><td>Five more interviews with teams that run agents in production, starting with insurance claims. Ask who approves risky actions today and who is blamed when one goes wrong.</td><td>Approvals sit with the engineers who built the agents. Then the buyer is a developer, and Outpost should be a library with a console, not a control room.</td></tr>
@@ -289,7 +289,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
       <tr class="hl"><td>Default: 3 and 8</td><td class="n">75.0</td><td class="n">10.6</td><td class="n">$673</td></tr>
       <tr><td>Fast: 1 and 3</td><td class="n">76.7</td><td class="n">8.3</td><td class="n">$1,451</td></tr>
     </table></div>
-    <p class="note">Experiments 2 and 3 assume a person who answers within 15 seconds. All of it is a seeded simulation with made-up work. It shows how the rules behave, not how a real company would perform. Run <code>npm run eval</code> to reproduce every number.</p>
+    <p class="note">Experiments 2 and 3 assume a person who answers within 15 seconds. All of it is a seeded simulation, built to show how the rules behave. Run <code>npm run eval</code> to reproduce every number.</p>
     <div class="callout"><small>What the lab showed</small><p>The lever is how fast the person answers, not how loose the rules are.</p></div>
     <p>Doubling the limits removed 26% of the interruptions, but it more than tripled the money moving without a person, and output rose by 1%. Answering in 15 seconds instead of a minute raised output by 23% with no change to the rules at all. A team that only had the first experiment would loosen its limits to go faster. The lab shows that would buy almost nothing and cost real exposure.</p>
     <p>That finding shaped the interface. If response time is the lever, the product's first job is to make "who needs me?" impossible to miss. It is why amber is kept for one meaning in Outpost, work that needs a person, and why the rest of the base is drawn in white and grey.</p>
@@ -380,7 +380,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
 
   <div class="col">
     <h2>Outpost is not Umbra</h2>
-    <p>I built two products about AI inside a company, on purpose, because they are two different jobs done by two different people. They share one fictional company, Kestrel Mutual, and nothing else.</p>
+    <p>I built two products about AI inside a company, on purpose, because they are two different jobs done by two different people. They share one demo company, Kestrel Mutual, and nothing else.</p>
   </div>
   <div class="vs">
     <div class="u"><h3>Umbra</h3><p class="w">Governance</p><dl>
@@ -398,7 +398,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
       <div><dt>Uses AI to</dt><dd>Nothing. There is no model anywhere in the decision.</dd></div>
       <div><dt>Success is</dt><dd>More work shipped per person, with every yes accounted for.</dd></div></dl></div>
   </div>
-  <div class="join col"><b>Where they meet.</b> Umbra decides what AI gets in; Outpost runs the agents that got in. Umbra's last step with an agent is to approve it, name its owner, pick the approved model it runs on and list what it may touch. That is exactly what Outpost needs to put a bot on the crew: an owner and a badge. Umbra decides which agents get in. Outpost is where they go to work. Both demos run at Kestrel Mutual, a fictional insurer. When a person approves an agent in Umbra, it flies into Outpost carrying the owner, permissions and money limit Umbra gave it. Every bot on the crew is an agent Umbra already approved. It works the other way too: when a person pauses a model in Umbra, every bot here that runs on it stops, work someone else can do goes to the rest of the crew, work only those bots can do waits in the Inbox until they are back, and they can only be resumed in Umbra. The full contract between the two products, and the audit trail it gives a regulator, is in the <a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Governed agents PRD</a>.</div>
+  <div class="join col"><b>Where they meet.</b> Umbra decides what AI gets in; Outpost runs the agents that got in. Umbra's last step with an agent is to approve it, name its owner, pick the approved model it runs on and list what it may touch. That is exactly what Outpost needs to put a bot on the crew: an owner and a badge. Umbra decides which agents get in. Outpost is where they go to work. Both demos run at Kestrel Mutual, a demo insurer. When a person approves an agent in Umbra, it flies into Outpost carrying the owner, permissions and money limit Umbra gave it. Every bot on the crew is an agent Umbra already approved. It works the other way too: when a person pauses a model in Umbra, every bot here that runs on it stops, work someone else can do goes to the rest of the crew, work only those bots can do waits in the Inbox until they are back, and they can only be resumed in Umbra. The full contract between the two products, and the audit trail it gives a regulator, is in the <a href="https://murtuzabuilds.com/umbra/prd-ecosystem.html">Governed agents PRD</a>.</div>
 
   <div class="col">
     <h2>Docking from Umbra, the trace and red team drills</h2>
@@ -430,11 +430,11 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
       <li><strong>Real:</strong> the decision function, the authority table, trust levels, badge checks, the logbook and its self-check, the lab, pausing and rewind. So are the trace, the red team drills and the handoff from Umbra. All of it is plain JavaScript with 104 tests.</li>
       <li><strong>Simulated:</strong> the bots do not call a real model or do real work. Tasks, amounts, costs and failures are generated from a seed, and the person in the lab is a stand-in who answers after a fixed delay.</li>
       <li><strong>Stand-in:</strong> the command bar matches typed words with simple rules. A language model would fill that slot in a real product.</li>
-      <li><strong>Fictional:</strong> Kestrel Mutual and everyone in it.</li>
+      <li><strong>Sample:</strong> Kestrel Mutual and everyone in it.</li>
     </ul>
 
     <h2>How I would measure success</h2>
-    <p>Targets for a pilot with one claims team's crew. None of these have been measured with a real team. <strong>The pilot's one goal:</strong> more work done per supervisor, with no action ever getting past its limit. The four measures below show whether it happened.</p>
+    <p>Targets for a pilot with one claims team's crew. <strong>The pilot's one goal:</strong> more work done per supervisor, with no action ever getting past its limit.</p>
     <div class="scroll"><table class="t">
       <tr><th>Metric</th><th>Role</th><th>Target</th><th>Why this number</th></tr>
       <tr><td>Tasks shipped per supervisor hour</td><td>North star</td><td>Up 20% on the team's current process</td><td>The point is more output per person, with every risky action still accounted for.</td></tr>
@@ -468,7 +468,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
     </ol>
   </div>
 
-  <footer><span>Designed and built by Murtuza.</span><span>Interactive demo · sample data. Fictional company, simulated bots.</span></footer>
+  <footer><span>Designed and built by Murtuza.</span><span>Interactive demo · sample data.</span></footer>
 </div>
 <script>/* keep the last two words of a paragraph, cell or heading together, so no single word sits alone on the last line */
 (function(){var run=function(){document.querySelectorAll('p,li,dd,td,figcaption,blockquote,h2,h3').forEach(function(e){if(e.closest('svg,pre,code,[contenteditable]'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,last=null;while(n=w.nextNode()){if(/\S/.test(n.textContent))last=n}
