@@ -24,19 +24,21 @@ export const SITE_KINDS = [
   { kind: 'close',       w: 0.5, tool: 'accounts.close',  team: SITE, library: false, risk: ['irreversible'], title: r => `Delete ${40 + Math.floor(r() * 120)} old draft files` },
 ];
 
-// On the portfolio the crew is Murtuza's agent team. Mojo is the crew's host: he is out on assignment
+// On the portfolio the crew is Murtuza's agent team. Mojo is the crew's host: he is out on assignment.
+// His dock stays empty because he is on the page with the visitor; what he does there arrives as a report.
 // hosting murtuzabuilds.com, and everything he does for a visitor reports back here.
 export const SITE_CREW = {
-  kite:  { name: 'Mojo', job: 'Website concierge, on assignment at murtuzabuilds.com', owner: 'Murtuza', team: '', color: '#6F86FF', clean: 9,
+  kite:  { name: 'Mojo', job: 'Website host, on assignment at murtuzabuilds.com', owner: 'Murtuza', team: '', color: '#5EE7F0', clean: 9,
            tools: ['email.send', 'crm.read', 'crm.write', 'docs.write', 'calendar.write'], pageOnly: true,
-           quirk: 'The crew\'s host. Meets every visitor, answers anything, and reports back after each one.' },
-  pip:   { job: 'Portfolio Manager: site, case studies and GitHub', owner: 'Murtuza', team: '', quirk: 'Ships an update a day. Never without a yes.' },
-  sable: { job: 'Communicator: wording, tone and grammar',          owner: 'Murtuza', team: '', tools: ['fraud.flag', 'crm.read', 'email.send'], quirk: 'Has opinions about commas. Usually right.' },
-  bolt:  { job: 'Brand Manager: LinkedIn, media and positioning',   owner: 'Murtuza', team: '', quirk: 'Keeps the look and the voice the same everywhere.' },
-  rook:  { job: 'Resume Manager: tailored resumes and letters',     owner: 'Murtuza', team: '', quirk: 'Never touches the base resume. Ever.' },
-  moss:  { job: 'Job Engine Manager: finds and ranks roles',        owner: 'Murtuza', team: '', quirk: 'Biggest companies first. Then the rest.' },
-  dot:   { job: 'Career Tutor: interview stories and drills',       owner: 'Murtuza', team: '', quirk: 'Believes every answer can be one sentence sharper.' },
-  juno:  { job: 'Operations: hosting, licences and bills',          owner: 'Murtuza', team: '', quirk: 'Counts twice, pays once.' },
+           away: 'On assignment · with you on this page', tag: 'Mojo · away, hosting you',
+           quirk: 'Curious, warm and quick. Out on the site with the visitor, and reports back after every question.' },
+  pip:   { job: 'Portfolio Manager: site, case studies and GitHub', owner: 'Murtuza', team: '', color: '#C99585', quirk: 'Ships an update a day. Never without a yes.' },
+  sable: { job: 'Communicator: wording, tone and grammar',          owner: 'Murtuza', team: '', color: '#A39CC9', tools: ['fraud.flag', 'crm.read', 'email.send'], quirk: 'Has opinions about commas. Usually right.' },
+  bolt:  { job: 'Brand Manager: LinkedIn, media and positioning',   owner: 'Murtuza', team: '', color: '#8DBFB0', quirk: 'Keeps the look and the voice the same everywhere.' },
+  rook:  { job: 'Resume Manager: tailored resumes and letters',     owner: 'Murtuza', team: '', color: '#A9B1C2', quirk: 'Never touches the base resume. Ever.' },
+  moss:  { job: 'Job Engine Manager: finds and ranks roles',        owner: 'Murtuza', team: '', color: '#A7BC8F', quirk: 'Biggest companies first. Then the rest.' },
+  dot:   { job: 'Career Tutor: interview stories and drills',       owner: 'Murtuza', team: '', color: '#C99AAF', quirk: 'Believes every answer can be one sentence sharper.' },
+  juno:  { job: 'Operations: hosting, licences and bills',          owner: 'Murtuza', team: '', color: '#C9B486', quirk: 'Counts twice, pays once.' },
 };
 
 // Wording for the panels when the base looks after the site.

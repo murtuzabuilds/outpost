@@ -451,6 +451,8 @@ export function createSim(seed = 7, opts = {}) {
     // The trace for one bot, as of `view` (the live state, or a snapshot when rewound).
     trace(id, view = s, limit) { return traceOf(view, ledger, steps, id, limit); },
     setAuto(v) { s.auto = !!v; },
+    // A line from a bot that is working away from the base (on the portfolio, Mojo on the page).
+    report(text, agent = null) { log('live', text, agent); },
     snapshot() { return JSON.parse(JSON.stringify(s)); },
     restore(snap) { s = JSON.parse(JSON.stringify(snap)); const o = s.ord; record({ outcome: 'state restored', reason: `The base was put back to ${Math.round(s.t)} seconds in`, by: 'person' }); s.ord = o; },
   };
@@ -464,7 +466,7 @@ export function statusOf(state, id) {
   if (a.paused) return 'Paused by you';
   if (a.state === 'held') return 'Stopped at the Vault';
   if (a.state === 'wait') return 'Waiting at the Gate for your yes';
-  if (a.state === 'idle') return 'Charging';
+  if (a.state === 'idle') return byId[a.id] && byId[a.id].away ? byId[a.id].away : 'Charging';
   if (a.state === 'travel') {
     if (a.goal === 'home') return 'Heading back to charge';
     if (a.goal === 'vault') return 'Wandering toward the Vault';

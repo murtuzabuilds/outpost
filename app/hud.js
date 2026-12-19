@@ -37,7 +37,7 @@ function brief(v, a) {
   if (a.state === 'held') return 'Stopped at the Vault';
   if (a.state === 'wait') return 'Waits for your yes';
   if (a.state === 'arrive') return 'Flying in from Umbra';
-  if (a.state === 'idle') return 'Charging';
+  if (a.state === 'idle') return byId[a.id] && byId[a.id].away ? byId[a.id].away : 'Charging';
   if (a.state === 'travel') return a.goal === 'home' ? 'Heading home' : a.goal === 'vault' ? 'Drifting to the Vault' : 'To the ' + PLACE[a.to];
   return statusOf(v, a.id);
 }

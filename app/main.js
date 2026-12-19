@@ -99,7 +99,7 @@ export function boot(root = document, opts = {}) {
     if (bots[id]) return bots[id];
     const c = byId[id], b = makeBot(c, c.umbra ? GUEST_PAD0 + Object.keys(bots).length : CREW.indexOf(c), scene);
     bots[id] = b; proxies.push(b.proxy);
-    const t = document.createElement('div'); t.className = 'tag'; t.style.setProperty('--c', c.color); t.dataset.bot = id; t.textContent = c.name; tags.appendChild(t); btag[id] = t;
+    const t = document.createElement('div'); t.className = 'tag'; t.style.setProperty('--c', c.color); t.dataset.bot = id; t.textContent = c.tag || c.name; if (c.away) t.classList.add('away'); tags.appendChild(t); btag[id] = t;
     const u = document.createElement('div'); u.className = 'bub'; tags.appendChild(u); bbub[id] = u;
     return b;
   }
@@ -118,6 +118,7 @@ export function boot(root = document, opts = {}) {
   sim.fx.length = 0;
   const wall = () => { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); };
   if (site) { hud.setTheme(SITE_CREW, SITE_WORDS); hud.setClock(wall() - sim.state.t); }
+  let awayKick = 0;
   let mode = 'live', viewIdx = 0, snapAcc = 0, jump = 2, sel = null, follow = null, fly = null, turn = 0, panel = null, dirty = true, hudAcc = 0, answerT = 0, traceAll = false, drillWatch = null;
   // The Autonomy lab keeps a draft of the authority table. Nothing in the base changes until it is applied.
   const lab = { draft: makeAuthority(sim.state.authority), answer: 15, res: null, running: false, rev: 0 };
@@ -469,11 +470,13 @@ export function boot(root = document, opts = {}) {
     v.agents.forEach((a, i) => {
       const b = ensureBot(a.id); shown.add(a.id); b.setVisible(true);
       b.update(a, targetOf(a, i), a.task ? v.tasks[a.task] : null, dt, tA, { snap, selected: !!sel && sel.type === 'bot' && sel.id === a.id, authority: v.authority });
+      if (byId[a.id].away && a.state === 'idle') b.setVisible(false);   // away on assignment: the dock stays empty
       if (a.state === 'arrive' && mode === 'live' && Math.random() < 0.7) fx.spark(b.pos, Math.random() < 0.5 ? P.accent : '#EAF1FF', dv.set((Math.random() - 0.5) * 2, 1 + Math.random(), (Math.random() - 0.5) * 2), 0.7, 1.8, 0);
     });
     for (const id in bots) if (!shown.has(id)) { bots[id].setVisible(false); btag[id].style.visibility = 'hidden'; btag[id]._off = true; bbub[id].classList.remove('on'); }
     const onPad = i => v.agents.find(a => a.i === i);
-    W.dockRings.forEach((r, i) => { const a = onPad(i); r.material.opacity = 1; r.scale.setScalar(a && a.state === 'idle' ? 1 + Math.sin(tA * 3 + i) * 0.06 : 1); });
+    W.dockRings.forEach((r, i) => { const a = onPad(i), away = a && byId[a.id].away; r.material.opacity = 1; if (away) { r.material.color.copy(col(byId[a.id].color)); r.scale.setScalar(1 + Math.sin(tA * 1.6) * 0.1 + awayKick); } else r.scale.setScalar(a && a.state === 'idle' ? 1 + Math.sin(tA * 3 + i) * 0.06 : 1); });
+    awayKick *= Math.max(0, 1 - dt * 2.5);
     W.guestPads.forEach((g, k) => { const a = onPad(GUEST_PAD0 + k); g.visible = !!a; if (a) { g.userData.ring.material.color.copy(col(byId[a.id].color)); g.userData.ring.scale.setScalar(a.state === 'idle' ? 1 + Math.sin(tA * 3 + k) * 0.06 : 1); } });
     drawInbox(v, dt); fx.update(dt);
 
@@ -499,7 +502,7 @@ export function boot(root = document, opts = {}) {
       else put(el, S.x, W.top[id], S.z, 0, 0, '-50%', '-100%', true);                                    // floating above stations at the back
     }
     v.agents.forEach((a, i) => {
-      const b = bots[a.id]; put(btag[a.id], b.head.x, b.head.y, b.head.z, 0, 0, '-50%');
+      const b = bots[a.id], gone = byId[a.id].away && a.state === 'idle'; if (gone) put(btag[a.id], b.pos.x, 0.4, b.pos.z, 0, 10, '-50%', '0%'); else put(btag[a.id], b.head.x, b.head.y, b.head.z, 0, 0, '-50%');
       const bb = bbub[a.id], text = a.say || ''; if (text) { if (bb.textContent !== text) bb.textContent = text; put(bb, b.head.x, b.head.y, b.head.z, 12, -22, '0%'); }
       bb.classList.toggle('on', !!text);
     });
@@ -510,7 +513,19 @@ export function boot(root = document, opts = {}) {
   }
   paint(); requestAnimationFrame(frame);
   // Something real happened on the host page: hand it to the crew as a task.
-  const event = (title, kind = 'summary') => { if (sim.state.queue.filter(id => !sim.state.tasks[id].waiting).length >= 4) return null; if (mode !== 'live') goLive(); const t = sim.dispatch(kind, { title, from: 'page', prefer: site ? 'kite' : null }); dirty = true; return t; };
+  // On the portfolio the page has a host who is away from the base: what he does there arrives as a report and lands on his empty dock.
+  const hostBot = site ? CREW.find(c => byId[c.id].away) : null;
+  const event = (title, kind = 'summary') => {
+    if (mode !== 'live') goLive();
+    if (hostBot) {
+      const a = sim.state.agents.find(x => x.id === hostBot.id), b = a && bots[a.id];
+      sim.report(`${byId[hostBot.id].name} reported in: ${title.charAt(0).toLowerCase() + title.slice(1)}`, hostBot.id);
+      if (b && !reduce) { const c = byId[hostBot.id].color; for (let k = 0; k < 12; k++) fx.spark(dv.set(b.pos.x, 3 + k * 1.3, b.pos.z).clone(), c, new T.Vector3(0, -10, 0), 0.35 + k * 0.03, 2.4, 0); fx.ring(b.pos, c, 0.8, 4.2, 0.9); }
+      awayKick = 0.35; dirty = true; return null;
+    }
+    if (sim.state.queue.filter(id => !sim.state.tasks[id].waiting).length >= 4) return null;
+    const t = sim.dispatch(kind, { title, from: 'page' }); dirty = true; return t;
+  };
   const handle = { sim, cam, select, goLive, rewindTo, snaps, event, dockSample, runDrill };
   window.__outpost = handle;
   return handle;

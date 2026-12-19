@@ -33,13 +33,14 @@ button{cursor:pointer}
 .slab .gl{display:none;font:400 11px var(--ui);letter-spacing:0;text-transform:none;color:var(--ink-2)}
 .slab:hover .gl,.slab.on .gl{display:inline}
 .tag{font-size:11.5px;font-weight:500;letter-spacing:.01em;color:var(--ink);background:rgba(7,8,13,.74);border:1px solid color-mix(in srgb,var(--c,#fff) 60%,transparent);padding:1px 8px 2px;border-radius:999px;pointer-events:auto;cursor:pointer;transition:opacity .2s}
+.tag.away{border-style:dashed;color:var(--c);background:rgba(7,8,13,.6)}
 .tag.sel{background:var(--ink);border-color:var(--ink);color:var(--on-ice)}
 .tag.need{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,181,71,.24)}
 .tag.held{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,77,94,.26)}
 .bub{font-size:12.5px;font-weight:500;color:var(--on-ice);background:var(--ink);padding:4px 10px 5px;border-radius:10px 10px 10px 2px;box-shadow:0 6px 18px -6px rgba(0,0,0,.7);opacity:0;transition:opacity .15s;transform-origin:0 100%}
 .bub.on{opacity:1;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{scale:.4}to{scale:1}}
-.app[data-zoom="far"] .tag:not(.sel):not(.need):not(.held){opacity:0;pointer-events:none}
+.app[data-zoom="far"] .tag:not(.sel):not(.need):not(.held):not(.away){opacity:0;pointer-events:none}
 .app[data-zoom="far"] .bub{font-size:11px;padding:2px 7px 3px}
 
 /* ---------- panels ---------- */
