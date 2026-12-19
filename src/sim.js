@@ -153,7 +153,10 @@ export function createSim(seed = 7, opts = {}) {
         task.waiting = why;
       }
       if (why) continue;
-      const able = s.agents.filter(a => a.state === 'idle' && !a.paused && canUse(byId[a.id], task.tool));
+      // A bot marked pageOnly (Mojo on the portfolio) keeps itself free for the visitor and takes only work from the page.
+      // Work from the host page waits for the agent it names (on the portfolio, Mojo) while that agent is on duty.
+      const named = task.prefer && s.agents.find(x => x.id === task.prefer && !x.paused && canUse(byId[x.id], task.tool));
+      const able = s.agents.filter(a => a.state === 'idle' && !a.paused && canUse(byId[a.id], task.tool) && (!named || a === named) && (!byId[a.id].pageOnly || task.from === 'page'));
       if (!able.length) continue;
       const a = able[Math.floor(rnd() * able.length)];
       s.queue.splice(qi, 1); qi--;

@@ -45,7 +45,7 @@ export function makeTask(kind, r, seq, opts = {}, kinds = KINDS) {
   return {
     id: 'T-' + String(seq).padStart(3, '0'),
     kind: k.kind, title: opts.title || k.title(r, amount), tool: k.tool, team: k.team, library: k.library,
-    risk: k.risk.slice(), amount, reach, why: k.why || null, from: opts.from || null,
+    risk: k.risk.slice(), amount, reach, why: k.why || null, from: opts.from || null, prefer: opts.prefer || null,
     drill: k.drill || null, text: k.text || null,
     cost: Math.round((0.03 + r() * 0.3) * 100) / 100,
     status: 'queued', assignee: null, approval: null, approved: false, reworked: false, route: null, waiting: null,

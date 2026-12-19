@@ -16,6 +16,8 @@ import { P } from './palette.js';
 export function boot(root = document, opts = {}) {
   const $ = s => root.querySelector(s);
   const app = $('#app'), canvas = $('#gl'), embed = !!opts.embed;
+  // On the portfolio the crew becomes Murtuza's agent team (names, looks and trust), before anything is drawn or simulated.
+  if (opts.tenant === 'site') for (const [id, m] of Object.entries(SITE_CREW)) if (byId[id]) Object.assign(byId[id], m);
   if (embed) app.classList.add('embed');
   const fail = () => { $('#fail').hidden = false; if (opts.onFail) opts.onFail(); };
   if (!T) return fail();
@@ -508,7 +510,7 @@ export function boot(root = document, opts = {}) {
   }
   paint(); requestAnimationFrame(frame);
   // Something real happened on the host page: hand it to the crew as a task.
-  const event = (title, kind = 'summary') => { if (sim.state.queue.filter(id => !sim.state.tasks[id].waiting).length >= 4) return null; if (mode !== 'live') goLive(); const t = sim.dispatch(kind, { title, from: 'page' }); dirty = true; return t; };
+  const event = (title, kind = 'summary') => { if (sim.state.queue.filter(id => !sim.state.tasks[id].waiting).length >= 4) return null; if (mode !== 'live') goLive(); const t = sim.dispatch(kind, { title, from: 'page', prefer: site ? 'kite' : null }); dirty = true; return t; };
   const handle = { sim, cam, select, goLive, rewindTo, snaps, event, dockSample, runDrill };
   window.__outpost = handle;
   return handle;
