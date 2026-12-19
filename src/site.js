@@ -1,7 +1,7 @@
 // A second workplace for the same crew: the bots that look after a portfolio site.
 // Used when the base is mounted inside the portfolio (murtuzabuilds.com), so the work on screen is about the page
 // the visitor is actually on. The tools, rules and crew are unchanged; only the wording differs.
-// On the portfolio the crew is Murtuza's own agent team, led by Mojo, the star agent who hosts visitors on the site.
+// On the portfolio the crew is Murtuza's own agent team, led by Mojo, the crew's host for visitors on the site.
 // In the full base the same crew runs claims at Kestrel Mutual, the demo insurer Umbra governs.
 
 const SITE = 'the site';
@@ -24,12 +24,12 @@ export const SITE_KINDS = [
   { kind: 'close',       w: 0.5, tool: 'accounts.close',  team: SITE, library: false, risk: ['irreversible'], title: r => `Delete ${40 + Math.floor(r() * 120)} old draft files` },
 ];
 
-// On the portfolio the crew is Murtuza's agent team. Mojo is the star agent: he is out on assignment
+// On the portfolio the crew is Murtuza's agent team. Mojo is the crew's host: he is out on assignment
 // hosting murtuzabuilds.com, and everything he does for a visitor reports back here.
 export const SITE_CREW = {
   kite:  { name: 'Mojo', job: 'Website concierge, on assignment at murtuzabuilds.com', owner: 'Murtuza', team: '', color: '#6F86FF', clean: 9,
            tools: ['email.send', 'crm.read', 'crm.write', 'docs.write', 'calendar.write'], pageOnly: true,
-           quirk: 'The star agent. Hosts every visitor, answers anything, and reports back after each one.' },
+           quirk: 'The crew\'s host. Meets every visitor, answers anything, and reports back after each one.' },
   pip:   { job: 'Portfolio Manager: site, case studies and GitHub', owner: 'Murtuza', team: '', quirk: 'Ships an update a day. Never without a yes.' },
   sable: { job: 'Communicator: wording, tone and grammar',          owner: 'Murtuza', team: '', tools: ['fraud.flag', 'crm.read', 'email.send'], quirk: 'Has opinions about commas. Usually right.' },
   bolt:  { job: 'Brand Manager: LinkedIn, media and positioning',   owner: 'Murtuza', team: '', quirk: 'Keeps the look and the voice the same everywhere.' },
