@@ -502,7 +502,7 @@ export function boot(root = document, opts = {}) {
       else put(el, S.x, W.top[id], S.z, 0, 0, '-50%', '-100%', true);                                    // floating above stations at the back
     }
     v.agents.forEach((a, i) => {
-      const b = bots[a.id], gone = byId[a.id].away && a.state === 'idle'; if (gone) put(btag[a.id], b.pos.x, 0.4, b.pos.z, 0, 10, '-50%', '0%'); else put(btag[a.id], b.head.x, b.head.y, b.head.z, 0, 0, '-50%');
+      const b = bots[a.id], gone = byId[a.id].away && a.state === 'idle'; if (gone) put(btag[a.id], b.pos.x, 0, b.pos.z, 0, 30, '-50%', '0%'); else put(btag[a.id], b.head.x, b.head.y, b.head.z, 0, 0, '-50%');
       const bb = bbub[a.id], text = a.say || ''; if (text) { if (bb.textContent !== text) bb.textContent = text; put(bb, b.head.x, b.head.y, b.head.z, 12, -22, '0%'); }
       bb.classList.toggle('on', !!text);
     });
