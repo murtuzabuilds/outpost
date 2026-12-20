@@ -30,7 +30,7 @@ export const SITE_KINDS = [
 export const SITE_CREW = {
   kite:  { name: 'Mojo', job: 'Website host, on assignment at murtuzabuilds.com', owner: 'Murtuza', team: '', color: '#5EE7F0', clean: 9,
            tools: ['email.send', 'crm.read', 'crm.write', 'docs.write', 'calendar.write'], pageOnly: true,
-           away: 'On assignment · with you on this page', tag: 'Mojo · away, hosting you',
+           away: 'On assignment · with you on this page', tag: 'Mojo · with you',
            quirk: 'Curious, warm and quick. Out on the site with the visitor, and reports back after every question.' },
   pip:   { job: 'Portfolio Manager: site, case studies and GitHub', owner: 'Murtuza', team: '', color: '#C99585', quirk: 'Ships an update a day. Never without a yes.' },
   sable: { job: 'Communicator: wording, tone and grammar',          owner: 'Murtuza', team: '', color: '#A39CC9', tools: ['fraud.flag', 'crm.read', 'email.send'], quirk: 'Has opinions about commas. Usually right.' },
